@@ -1,0 +1,416 @@
+/* ==========================================================================
+   FaceCompare — global component styles
+   Reference: a printed optical-calibration data sheet. Hairline rules,
+   tick marks, tabular figures, no drop shadows, no rounded cards.
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  /* graph-paper substrate: 16 px minor grid, 96 px major grid */
+  background-image:
+    linear-gradient(to right, rgba(20, 22, 26, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 22, 26, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(20, 22, 26, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 22, 26, 0.03) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    16px 16px,
+    16px 16px;
+  background-position: -1px -1px;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* --- typography ---------------------------------------------------------- */
+
+.fc-micro {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-micro-strong {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.fc-display {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.fc-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.fc-lede {
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.55;
+  color: var(--color-ink-2);
+  max-width: 62ch;
+}
+
+/* --- structure ----------------------------------------------------------- */
+
+.fc-hair {
+  border-color: var(--color-rule);
+}
+
+.fc-plate {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: 0;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.fc-plate:hover {
+  border-color: var(--color-rule-2);
+}
+
+.fc-plate--active {
+  border-color: var(--color-ink);
+}
+
+.fc-plate--error {
+  border-color: var(--color-warn);
+}
+
+.fc-slot {
+  border: 1px dashed var(--color-rule-2);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(20, 22, 26, 0.022) 0 8px,
+      transparent 8px 16px
+    ),
+    var(--color-paper-3);
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.fc-slot:hover,
+.fc-slot--over {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.fc-rule-tick {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-ink) 0 1px,
+    transparent 1px 8px
+  );
+  height: 6px;
+  opacity: 0.55;
+}
+
+/* --- controls ------------------------------------------------------------- */
+
+.fc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.fc-btn:hover:not(:disabled) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.fc-btn:focus-visible,
+.fc-slot:focus-visible,
+.fc-icon-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.fc-btn:disabled {
+  background: transparent;
+  color: var(--color-ink-3);
+  border-color: var(--color-rule-2);
+  cursor: not-allowed;
+}
+
+.fc-btn--ghost {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.fc-btn--ghost:hover:not(:disabled) {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.fc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.fc-icon-btn:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+/* --- status --------------------------------------------------------------- */
+
+.fc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid currentColor;
+  padding: 0.15rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 0;
+}
+
+.fc-tag--ok {
+  color: var(--color-ok);
+  background: var(--color-ok-soft);
+}
+
+.fc-tag--warn {
+  color: var(--color-warn);
+  background: var(--color-warn-soft);
+}
+
+.fc-tag--idle {
+  color: var(--color-ink-3);
+  background: transparent;
+  border-color: var(--color-rule-2);
+}
+
+.fc-tag--accent {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+/* --- tables --------------------------------------------------------------- */
+
+.fc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-table th {
+  text-align: left;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+  font-weight: 600;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.fc-table td {
+  padding: 0.42rem 0.6rem;
+  border-bottom: 1px solid var(--color-rule);
+  vertical-align: top;
+  color: var(--color-ink-2);
+}
+
+.fc-table tr:last-child td {
+  border-bottom: none;
+}
+
+.fc-table td:first-child {
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+/* --- preview frame (technical drawing overlay) ---------------------------- */
+
+.fc-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-paper-3);
+  border: 1px solid var(--color-rule);
+}
+
+.fc-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background:
+    repeating-conic-gradient(rgba(20, 22, 26, 0.05) 0% 25%, transparent 0% 50%)
+      0 0 / 16px 16px;
+}
+
+.fc-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-ink);
+  pointer-events: none;
+}
+
+.fc-corner--tl {
+  top: 6px;
+  left: 6px;
+  border-right: none;
+  border-bottom: none;
+}
+.fc-corner--tr {
+  top: 6px;
+  right: 6px;
+  border-left: none;
+  border-bottom: none;
+}
+.fc-corner--bl {
+  bottom: 6px;
+  left: 6px;
+  border-right: none;
+  border-top: none;
+}
+.fc-corner--br {
+  bottom: 6px;
+  right: 6px;
+  border-left: none;
+  border-top: none;
+}
+
+.fc-callout {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  padding: 1px 5px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* --- motion ---------------------------------------------------------------- */
+
+@keyframes fc-sweep {
+  0% {
+    transform: translateY(-8%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(760%);
+    opacity: 0;
+  }
+}
+
+.fc-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-accent) 20%,
+    var(--color-accent) 80%,
+    transparent
+  );
+  animation: fc-sweep 1.15s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fc-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.fc-blink {
+  animation: fc-blink 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-sweep,
+  .fc-blink {
+    animation: none;
+  }
+  * {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* --- layout helpers --------------------------------------------------------- */
+
+.fc-rail-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.fc-scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}

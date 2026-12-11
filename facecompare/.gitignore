@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Project-local dependency directory (decision D-008) — regenerated with
+#   python3 -m pip install --target facecompare/backend/.pypkgs -r requirements.txt
+.pypkgs/
+
+# Local env / secrets
+.env
+backend/.env
+
+# Runtime artifacts: uploaded images are never persisted (decision D-006)
+tmp/
+facecompare-*/
+*.upload.tmp
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

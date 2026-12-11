@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/*
+  FaceCompare design tokens — "measurement lab sheet":
+  paper-white stock, charcoal ink, one blueprint-blue annotation colour,
+  hairline rules instead of shadows, sharp corners instead of pills.
+*/
+@theme {
+  --color-paper: #faf9f6;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #f2f1ec;
+  --color-ink: #14161a;
+  --color-ink-2: #3d434b;
+  --color-ink-3: #6e7480;
+  --color-rule: #dedbd3;
+  --color-rule-2: #c9c5ba;
+  --color-accent: #1f3fd6;
+  --color-accent-soft: #e9edfd;
+  --color-warn: #b4541a;
+  --color-warn-soft: #fbeee4;
+  --color-ok: #1f7a4d;
+  --color-ok-soft: #e6f2eb;
+
+  --font-sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --radius-none: 0px;
+}

@@ -1,0 +1,24 @@
+# FaceCompare backend — CPU-only, no GPU, no neural face models.
+#
+# Install into the project (decision D-002 / D-008):
+#     python3 -m pip install --target .pypkgs -r requirements.txt
+#     PYTHONPATH=.pypkgs python3 -m pytest -q
+#     PYTHONPATH=.pypkgs python3 -m uvicorn app.main:app --reload
+# On a normal machine with a working `venv`, a plain `pip install -r
+# requirements.txt` inside the venv works too — nothing here needs `--target`.
+#
+# opencv-python-headless is pinned to 4.x on purpose: OpenCV 5.x removed the
+# cascade XML resources and `cv2.CascadeClassifier`, which Phase 2 depends on.
+# Versions below are the ones actually resolved in this environment
+# (`pip list --path .pypkgs --format=freeze`), not guesses.
+fastapi==0.166.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+pydantic==2.14.4
+numpy==2.2.6
+scipy==1.17.1
+scikit-image==0.26.0
+pillow==13.0.0
+opencv-python-headless==4.12.0.88
+pytest==9.2.0
+httpx==0.29.0
