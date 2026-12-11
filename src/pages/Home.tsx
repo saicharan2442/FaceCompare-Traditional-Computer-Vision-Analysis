@@ -451,18 +451,18 @@ export default function Home() {
                     <p className="fc-micro mt-2">
                       heuristic threshold: ≥ {samePersonThreshold}% likely same · below likely different · not calibrated
                     </p>
+                    <p className="fc-micro mt-3">
+                      face comparison score (visual similarity, not identity probability)
+                    </p>
+                    <p className="fc-num mt-1 text-4xl text-ink">
+                      {comparison.comparison.visual_similarity_score.toFixed(1)}
+                      <span className="ml-1 text-base text-ink-3">%</span>
+                    </p>
+                    <p className="mt-2 max-w-2xl text-[12.5px] leading-snug text-ink-3">
+                      {comparison.comparison.interpretation}
+                    </p>
                   </div>
-                  <div className="mt-5 grid gap-5 md:grid-cols-[minmax(0,1fr)_2fr]">
-                    <div className="border border-ink p-4">
-                      <p className="fc-micro">visual similarity percentage · uncalibrated</p>
-                      <p className="fc-num mt-2 text-4xl text-ink">
-                        {comparison.comparison.visual_similarity_score.toFixed(1)}
-                        <span className="ml-1 text-base text-ink-3">%</span>
-                      </p>
-                      <p className="mt-2 text-[12.5px] leading-snug text-ink-3">
-                        {comparison.comparison.interpretation}
-                      </p>
-                    </div>
+                  <div className="mt-5">
                     <div>
                       <p className="fc-micro">backend measurements</p>
                       <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -522,7 +522,7 @@ export default function Home() {
           {/* two specimens + centre ruler */}
           <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_34px_1fr]">
             <ImageUploader
-              key={slotGeneration}
+              key={`reference-${slotGeneration}`}
               index={1}
               state={one}
               onChange={(next) => {
@@ -540,7 +540,7 @@ export default function Home() {
               <span className="h-px w-full bg-rule" />
             </div>
             <ImageUploader
-              key={slotGeneration}
+              key={`capture-${slotGeneration}`}
               index={2}
               state={two}
               onChange={(next) => {
